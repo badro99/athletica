@@ -2,7 +2,7 @@ const MESSAGES = [
   "Free delivery on orders over 1000 MAD",
   "Cash on delivery across Morocco",
   "Premium squat-proof fabric",
-  "New — the Love Set in Blush Pink",
+  "New collection just dropped",
 ];
 
 function Set() {
