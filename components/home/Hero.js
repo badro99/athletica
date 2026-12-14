@@ -9,7 +9,7 @@ export default function Hero() {
   const { ratingValue, reviewCountRounded } = getCatalogStats();
 
   return (
-    <section className="relative min-h-[92svh] lg:min-h-[86vh] flex items-end lg:items-center overflow-hidden bg-ink">
+    <section className="relative -mt-16 sm:-mt-[72px] min-h-[92svh] lg:min-h-[86vh] flex items-end lg:items-center overflow-hidden bg-ink">
       {/* Background image — art-directed: a wide crop on desktop, a tall crop on
           mobile. Swap the two /lifestyle/trail-sunrise*.jpg files to change. */}
       <div className="absolute inset-0">
@@ -38,6 +38,9 @@ export default function Hero() {
         {/* Left scrim — deepened on desktop so the centred copy stays crisp
             without washing out the imagery on the right */}
         <div className="absolute inset-0 bg-gradient-to-r from-ink/55 via-ink/10 to-transparent lg:from-ink/85 lg:via-ink/40 lg:to-transparent" />
+        {/* Top scrim — a soft vignette behind the now-transparent header so the
+            white logo and menu stay legible over the image */}
+        <div className="absolute inset-x-0 top-0 h-44 bg-gradient-to-b from-ink/55 via-ink/15 to-transparent" />
       </div>
 
       <Container className="relative pb-16 sm:pb-24 pt-32 lg:py-0">

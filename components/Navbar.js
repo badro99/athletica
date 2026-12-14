@@ -36,13 +36,20 @@ export default function Navbar() {
     return () => document.body.classList.remove("no-scroll");
   }, [menuOpen]);
 
+  // On the homepage the header floats transparently over the hero image until
+  // you scroll, so the logo + menu go white to read against the photo. Every
+  // other page (and the homepage once scrolled) keeps the solid cream header.
+  const onHero = pathname === "/" && !scrolled;
+
   return (
     <>
     <header
       className={`sticky top-0 z-40 transition-all duration-500 ${
         scrolled
           ? "bg-cream/85 backdrop-blur-md border-b border-ink/10 shadow-[0_4px_30px_-12px_rgba(26,26,26,0.12)]"
-          : "bg-cream/60 backdrop-blur-sm border-b border-transparent"
+          : onHero
+            ? "bg-transparent border-b border-transparent"
+            : "bg-cream/60 backdrop-blur-sm border-b border-transparent"
       }`}
     >
       <nav className="mx-auto max-w-[1480px] px-5 sm:px-8 lg:px-12">
@@ -53,7 +60,9 @@ export default function Navbar() {
               type="button"
               onClick={() => setMenuOpen(true)}
               aria-label="Open menu"
-              className="lg:hidden -ml-2 p-2 text-ink hover:text-burgundy transition-colors"
+              className={`lg:hidden -ml-2 p-2 transition-colors ${
+                onHero ? "text-cream hover:text-cream/70" : "text-ink hover:text-burgundy"
+              }`}
             >
               <Menu />
             </button>
@@ -62,7 +71,9 @@ export default function Navbar() {
                 <li key={l.label}>
                   <Link
                     href={l.href}
-                    className="link-underline text-[0.72rem] uppercase tracking-[0.18em] text-ink/80 hover:text-burgundy transition-colors"
+                    className={`link-underline text-[0.72rem] uppercase tracking-[0.18em] transition-colors ${
+                      onHero ? "text-cream/90 hover:text-cream" : "text-ink/80 hover:text-burgundy"
+                    }`}
                   >
                     {l.label}
                   </Link>
@@ -72,7 +83,7 @@ export default function Navbar() {
           </div>
 
           {/* Center — logo */}
-          <div className="flex justify-center text-ink">
+          <div className={`flex justify-center ${onHero ? "text-cream" : "text-ink"}`}>
             <Logo />
           </div>
 
@@ -80,7 +91,9 @@ export default function Navbar() {
           <div className="flex items-center justify-end gap-1 sm:gap-3">
             <Link
               href="/shop"
-              className="hidden lg:inline-flex link-underline text-[0.72rem] uppercase tracking-[0.18em] text-ink/80 hover:text-burgundy transition-colors mr-2"
+              className={`hidden lg:inline-flex link-underline text-[0.72rem] uppercase tracking-[0.18em] transition-colors mr-2 ${
+                onHero ? "text-cream/90 hover:text-cream" : "text-ink/80 hover:text-burgundy"
+              }`}
             >
               New In
             </Link>
@@ -88,7 +101,9 @@ export default function Navbar() {
               type="button"
               onClick={openCart}
               aria-label="Open cart"
-              className="relative p-2 text-ink hover:text-burgundy transition-colors"
+              className={`relative p-2 transition-colors ${
+                onHero ? "text-cream hover:text-cream/70" : "text-ink hover:text-burgundy"
+              }`}
             >
               <Bag />
               {hydrated && count > 0 && (
