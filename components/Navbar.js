@@ -1,0 +1,146 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import Logo from "./Logo";
+import { Bag, Menu, Close } from "./Icons";
+import { useCart } from "./cart/CartProvider";
+
+const LINKS = [
+  { label: "Shop", href: "/shop" },
+  { label: "Our Story", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
+];
+
+export default function Navbar() {
+  const { count, hydrated, openCart } = useCart();
+  const pathname = usePathname();
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Close the mobile menu on route change.
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    document.body.classList.toggle("no-scroll", menuOpen);
+    return () => document.body.classList.remove("no-scroll");
+  }, [menuOpen]);
+
+  return (
+    <>
+    <header
+      className={`sticky top-0 z-40 transition-all duration-500 ${
+        scrolled
+          ? "bg-cream/85 backdrop-blur-md border-b border-ink/10 shadow-[0_4px_30px_-12px_rgba(26,26,26,0.12)]"
+          : "bg-cream/60 backdrop-blur-sm border-b border-transparent"
+      }`}
+    >
+      <nav className="mx-auto max-w-[1480px] px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center h-16 sm:h-[72px]">
+          {/* Left — desktop links / mobile burger */}
+          <div className="flex items-center">
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              aria-label="Open menu"
+              className="lg:hidden -ml-2 p-2 text-ink hover:text-burgundy transition-colors"
+            >
+              <Menu />
+            </button>
+            <ul className="hidden lg:flex items-center gap-8">
+              {LINKS.map((l) => (
+                <li key={l.label}>
+                  <Link
+                    href={l.href}
+                    className="link-underline text-[0.72rem] uppercase tracking-[0.18em] text-ink/80 hover:text-burgundy transition-colors"
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Center — logo */}
+          <div className="flex justify-center text-ink">
+            <Logo />
+          </div>
+
+          {/* Right — cart */}
+          <div className="flex items-center justify-end gap-1 sm:gap-3">
+            <Link
+              href="/shop"
+              className="hidden lg:inline-flex link-underline text-[0.72rem] uppercase tracking-[0.18em] text-ink/80 hover:text-burgundy transition-colors mr-2"
+            >
+              New In
+            </Link>
+            <button
+              type="button"
+              onClick={openCart}
+              aria-label="Open cart"
+              className="relative p-2 text-ink hover:text-burgundy transition-colors"
+            >
+              <Bag />
+              {hydrated && count > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 grid place-items-center rounded-full bg-burgundy text-cream text-[0.6rem] font-semibold leading-none">
+                  {count}
+                </span>
+              )}
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+      {/* Mobile menu overlay — rendered OUTSIDE <header> because the header's
+          backdrop-blur creates a containing block that would trap this fixed
+          overlay to the header's height. */}
+      <div
+        className={`lg:hidden fixed inset-0 z-50 bg-cream transition-opacity duration-300 ${
+          menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+      >
+        <div className="flex items-center justify-between h-16 px-5 border-b border-ink/10">
+          <Logo />
+          <button
+            type="button"
+            onClick={() => setMenuOpen(false)}
+            aria-label="Close menu"
+            className="-mr-2 p-2 text-ink hover:text-burgundy"
+          >
+            <Close />
+          </button>
+        </div>
+        <ul className="px-6 py-10 flex flex-col gap-2">
+          {LINKS.map((l, i) => (
+            <li
+              key={l.label}
+              style={{ transitionDelay: `${menuOpen ? i * 60 + 80 : 0}ms` }}
+              className={`transition-all duration-500 ${
+                menuOpen ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+              }`}
+            >
+              <Link
+                href={l.href}
+                onClick={() => setMenuOpen(false)}
+                className="block font-serif text-3xl py-3 text-ink hover:text-burgundy transition-colors"
+              >
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
+  );
+}
