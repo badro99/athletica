@@ -50,3 +50,6 @@ next-env.d.ts
 
 # internal planning docs (not part of the site)
 kiwi-commerce-brief.md
+
+# github pages publish scratch dir (scripts/build-pages.sh)
+.pages-publish/
