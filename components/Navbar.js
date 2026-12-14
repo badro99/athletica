@@ -48,7 +48,7 @@ export default function Navbar() {
         scrolled
           ? "bg-cream/85 backdrop-blur-md border-b border-ink/10 shadow-[0_4px_30px_-12px_rgba(26,26,26,0.12)]"
           : onHero
-            ? "bg-transparent border-b border-transparent"
+            ? "bg-transparent"
             : "bg-cream/60 backdrop-blur-sm border-b border-transparent"
       }`}
     >
