@@ -10,12 +10,12 @@ export default function About() {
         <Reveal variant="left" className="relative">
           <div className="relative aspect-[4/5] rounded-md overflow-hidden">
             <Image
-              src="/lifestyle/become-her.jpg"
-              alt="A woman in the Alea Set from the F/W 26 collection"
+              src="/lifestyle/summit-gold.jpg"
+              alt="A woman standing at a mountain summit at golden hour in the Athletica Wear Solea Set in butter yellow"
               fill
               sizes="(max-width:1024px) 100vw, 50vw"
               className="object-cover"
-              style={{ objectPosition: "50% 25%" }}
+              style={{ objectPosition: "50% 16%" }}
             />
           </div>
           <div className="absolute -bottom-5 right-2 sm:right-6 bg-cream shadow-xl rounded-md px-6 py-4 max-w-[220px]">

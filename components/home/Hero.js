@@ -10,18 +10,28 @@ export default function Hero() {
 
   return (
     <section className="relative min-h-[92svh] lg:min-h-[86vh] flex items-end lg:items-center overflow-hidden bg-ink">
-      {/* Background image — swap /public/lifestyle/hero.jpg to change */}
+      {/* Background image — art-directed: a wide crop on desktop, a tall crop on
+          mobile. Swap the two /lifestyle/trail-sunrise*.jpg files to change. */}
       <div className="absolute inset-0">
+        {/* Mobile: tall portrait crop (next/image so the basePath prefix is
+            applied on the gh-pages /athletica/ sub-path) */}
         <Image
-          src="/lifestyle/hero.jpg"
-          alt="Two women in the Athletica Wear F/W 26 collection — the Alea and Solea sets"
+          src="/lifestyle/trail-sunrise.jpg"
+          alt="A woman pausing on a rocky mountain trail at sunrise in the Athletica Wear Contour Set, navy scalloped long-sleeve crop"
           fill
           priority
           sizes="100vw"
-          // Mobile keeps the original 50% 20% crop. On desktop the wide, shorter
-          // frame crops a portrait image vertically, so anchor higher to keep the
-          // models' faces in view.
-          className="object-cover object-[50%_20%] lg:object-[50%_6%] hero-zoom"
+          className="object-cover object-[46%_22%] lg:hidden hero-zoom"
+        />
+        {/* Desktop: wide crop (decorative duplicate of the above) */}
+        <Image
+          src="/lifestyle/trail-sunrise-wide.jpg"
+          alt=""
+          aria-hidden
+          fill
+          priority
+          sizes="100vw"
+          className="hidden lg:block object-cover object-[66%_30%] hero-zoom"
         />
         {/* Bottom scrim — keeps the mobile headline legible */}
         <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/30 to-ink/10" />

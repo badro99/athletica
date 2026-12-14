@@ -5,9 +5,9 @@ import { site } from "@/data/config";
 import { Instagram, ArrowUpRight } from "@/components/Icons";
 
 const shots = [
-  { src: "/lifestyle/wild-1.jpg", alt: "Solea Set in Butter Yellow at the gym" },
+  { src: "/lifestyle/studio-deadlift.jpg", alt: "Mid-lift in a sunlit studio — the Align Set in Mocha" },
   { src: "/lifestyle/wild-2.jpg", alt: "Alea Set in Pink, out and about" },
-  { src: "/lifestyle/editorial-coffee.jpg", alt: "Elevate Set in Steel Blue, street style" },
+  { src: "/lifestyle/city-matcha.jpg", alt: "Off-duty in the city with an iced matcha" },
   { src: "/lifestyle/pilates-pink.jpg", alt: "Love Set in Blush Pink at the studio" },
   { src: "/lifestyle/outdoor-blue.jpg", alt: "Elevate Set in Steel Blue, outdoors" },
   { src: "/lifestyle/seaside-2.jpg", alt: "Elevate Set at the coast" },
