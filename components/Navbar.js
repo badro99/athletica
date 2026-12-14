@@ -46,7 +46,7 @@ export default function Navbar() {
     <header
       className={`sticky top-0 z-40 transition-all duration-500 ${
         scrolled
-          ? "bg-cream/85 backdrop-blur-md border-b border-ink/10 shadow-[0_4px_30px_-12px_rgba(26,26,26,0.12)]"
+          ? "bg-cream/85 backdrop-blur-md shadow-[0_4px_30px_-12px_rgba(26,26,26,0.12)]"
           : onHero
             ? "bg-transparent"
             : "bg-cream/60 backdrop-blur-sm border-b border-transparent"

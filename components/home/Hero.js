@@ -9,7 +9,7 @@ export default function Hero() {
   const { ratingValue, reviewCountRounded } = getCatalogStats();
 
   return (
-    <section className="relative -mt-16 sm:-mt-[72px] min-h-[92svh] lg:min-h-[86vh] flex items-end lg:items-center overflow-hidden bg-ink">
+    <section className="relative -mt-16 sm:-mt-[72px] min-h-svh flex items-end lg:items-center overflow-hidden bg-ink">
       {/* Background image — art-directed: a wide crop on desktop, a tall crop on
           mobile. Swap the two /lifestyle/trail-sunrise*.jpg files to change. */}
       <div className="absolute inset-0">
@@ -46,17 +46,9 @@ export default function Hero() {
       <Container className="relative pb-16 sm:pb-24 pt-32 lg:py-0">
         <div className="max-w-2xl lg:max-w-[40rem] text-cream">
           <Reveal
-            as="p"
-            delay={100}
-            className="flex items-center gap-3 text-sm sm:text-base font-bold uppercase tracking-[0.34em] text-cream/90"
-          >
-            <span aria-hidden className="hidden lg:block h-px w-10 bg-cream/45" />
-            Athletica Wear
-          </Reveal>
-          <Reveal
             as="h1"
-            delay={240}
-            className="mt-5 font-serif font-medium text-[clamp(2.9rem,8.4vw,5.25rem)] leading-[0.94]"
+            delay={120}
+            className="font-serif font-medium text-[clamp(2.9rem,8.4vw,5.25rem)] leading-[0.94]"
           >
             Confidence
             <br />
@@ -68,7 +60,7 @@ export default function Hero() {
             className="mt-6 max-w-md text-cream/85 text-base sm:text-lg leading-relaxed"
           >
             Premium activewear for the woman you&apos;re becoming. Second-skin,
-            squat-proof and made to move — with cash on delivery across Morocco.
+            squat-proof and made to move.
           </Reveal>
           <Reveal
             delay={560}
@@ -83,12 +75,12 @@ export default function Hero() {
               Shop Now <ArrowRight width={16} height={16} />
             </Button>
             <Button
-              href="/shop/love-set-red-wine"
+              href="/#new-collection"
               variant="outlineLight"
               size="lg"
               className="w-full sm:w-auto"
             >
-              The Love Set
+              New Collection
             </Button>
           </Reveal>
 
@@ -110,11 +102,6 @@ export default function Hero() {
           </Reveal>
         </div>
       </Container>
-
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden sm:flex flex-col items-center gap-2 text-cream/55">
-        <span className="text-[0.58rem] uppercase tracking-[0.3em]">Scroll</span>
-        <span className="w-px h-8 bg-cream/40 animate-pulse" />
-      </div>
     </section>
   );
 }
