@@ -16,7 +16,7 @@ export default function NewCollection() {
   if (!items.length) return null;
 
   return (
-    <section id="new-collection" className="py-20 sm:py-28 bg-cream-deep/50 scroll-mt-24">
+    <section id="new-collection" className="pt-10 sm:pt-14 pb-20 sm:pb-28 bg-cream-deep/50 scroll-mt-24">
       <Container size="wide">
         <div className="flex items-end justify-between gap-6 mb-10 sm:mb-14">
           <div>
