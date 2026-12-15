@@ -36,7 +36,7 @@ export default function ClosingCTA() {
         </Reveal>
         <Reveal delay={260} className="mt-9 flex justify-center">
           <Button href="/shop" variant="light" size="lg">
-            Shop Now
+            Shop all
           </Button>
         </Reveal>
       </Container>

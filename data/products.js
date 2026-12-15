@@ -496,6 +496,18 @@ export function getNewCollection(name = "F/W 26") {
   return products.filter((p) => p.collection === name && !p.comingSoon);
 }
 
+// Bestsellers — ranked by a sales proxy (review volume), with any product
+// explicitly flagged `badge: "Bestseller"` boosted to the front so the owner
+// can pin a hero piece. Swap in a real sales feed from the dashboard later
+// without touching the homepage.
+export function getBestsellers(limit = 4) {
+  const score = (p) => (p.badge === "Bestseller" ? 1e6 : 0) + (p.reviews || 0);
+  return [...products]
+    .filter((p) => !p.comingSoon)
+    .sort((a, b) => score(b) - score(a))
+    .slice(0, limit);
+}
+
 // Sibling colorways (same family) for the product page color picker.
 export function getColorways(product) {
   if (!product) return [];

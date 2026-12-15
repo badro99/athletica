@@ -107,7 +107,6 @@ const orgJsonLd = {
       logo: `${site.url}/brand/logo-original.jpg`,
       image: `${site.url}/og-image.jpg`,
       description: DESCRIPTION,
-      email: site.email,
       sameAs: [site.instagram],
       areaServed: { "@type": "Country", name: "Morocco" },
       contactPoint: {

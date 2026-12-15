@@ -18,7 +18,6 @@ export const site = {
   // format, no "+" and no spaces. Orders are sent here for confirmation.
   whatsapp: "212660157003",
   phoneDisplay: "+212 660 157003",
-  email: "hello@athleticawear.com",
   instagram: "https://instagram.com/athleticawear__",
   instagramHandle: "@athleticawear__",
 
