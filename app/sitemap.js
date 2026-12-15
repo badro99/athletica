@@ -14,6 +14,7 @@ export default function sitemap() {
     { url: `${base}/`, changeFrequency: "weekly", priority: 1 },
     { url: `${base}/shop/`, changeFrequency: "daily", priority: 0.9 },
     { url: `${base}/collections/fw-26/`, changeFrequency: "weekly", priority: 0.85 },
+    { url: `${base}/collections/ss-26/`, changeFrequency: "weekly", priority: 0.85 },
   ];
 
   const productRoutes = products

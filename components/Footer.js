@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import NewsletterForm from "./NewsletterForm";
+import KiwiCommerceLogo from "./KiwiCommerceLogo";
 import { site } from "@/data/config";
 import { Instagram, WhatsApp } from "./Icons";
 
@@ -133,48 +134,14 @@ export default function Footer() {
             href="https://kiwi-os.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 hover:text-cream/80 transition-colors"
+            className="inline-flex items-center gap-2 text-cream/55 hover:text-cream/90 transition-colors"
             aria-label="Powered by Kiwi Commerce"
           >
             <span>Powered by</span>
-            <KiwiCommerceMark className="w-4 h-4 text-cream/60" />
-            <span className="font-medium tracking-wide text-cream/65">
-              Kiwi Commerce
-            </span>
+            <KiwiCommerceLogo className="h-[15px] w-auto" />
           </a>
         </div>
       </div>
     </footer>
-  );
-}
-
-// Small monochrome "kiwi slice" mark for the powered-by credit. Inherits
-// currentColor so it always matches the footer text colour.
-function KiwiCommerceMark({ className = "" }) {
-  const seeds = [
-    [16.3, 12],
-    [15.04, 15.04],
-    [12, 16.3],
-    [8.96, 15.04],
-    [7.7, 12],
-    [8.96, 8.96],
-    [12, 7.7],
-    [15.04, 8.96],
-  ];
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className={className}
-      width="16"
-      height="16"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <circle cx="12" cy="12" r="6.4" fill="none" stroke="currentColor" strokeWidth="1" opacity="0.55" />
-      <circle cx="12" cy="12" r="1.5" fill="currentColor" />
-      {seeds.map(([cx, cy], i) => (
-        <circle key={i} cx={cx} cy={cy} r="0.75" fill="currentColor" />
-      ))}
-    </svg>
   );
 }

@@ -11,7 +11,7 @@ export default function Bestsellers() {
   if (!items.length) return null;
 
   return (
-    <section className="py-20 sm:py-28">
+    <section className="pt-16 sm:pt-20 pb-20 sm:pb-28">
       <Container>
         <div className="flex items-end justify-between gap-6 mb-10 sm:mb-14">
           <div>

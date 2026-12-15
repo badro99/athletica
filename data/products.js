@@ -496,6 +496,12 @@ export function getNewCollection(name = "F/W 26") {
   return products.filter((p) => p.collection === name && !p.comingSoon);
 }
 
+// The S/S 26 collection is defined as everything NOT in the current F/W drop —
+// our core sets and leggings. Powers /collections/ss-26.
+export function getOffSeasonCollection(excludeName = "F/W 26") {
+  return products.filter((p) => p.collection !== excludeName && !p.comingSoon);
+}
+
 // Bestsellers — ranked by a sales proxy (review volume), with any product
 // explicitly flagged `badge: "Bestseller"` boosted to the front so the owner
 // can pin a hero piece. Swap in a real sales feed from the dashboard later
