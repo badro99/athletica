@@ -19,7 +19,7 @@ export const metadata = {
 };
 
 export default function SS26Page() {
-  const items = getOffSeasonCollection("F/W 26");
+  const items = getOffSeasonCollection();
 
   const itemListJsonLd = {
     "@context": "https://schema.org",

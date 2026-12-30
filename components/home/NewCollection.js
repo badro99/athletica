@@ -4,8 +4,8 @@ import Button from "@/components/Button";
 import ProductCard from "@/components/ProductCard";
 import { getNewCollection } from "@/data/products";
 
-// Homepage feature for the current drop (F/W 26). A tight 4-up row so the new
-// collection reads as a focused edit; the full drop lives on /collections/fw-26.
+// Homepage feature for the current drop (S/S 27). A tight 4-up row so the new
+// collection reads as a focused edit; the full drop lives on /collections/ss-27.
 export default function NewCollection() {
   const items = getNewCollection().slice(0, 4);
   if (!items.length) return null;
@@ -19,20 +19,20 @@ export default function NewCollection() {
         <div className="flex items-end justify-between gap-6 mb-10 sm:mb-14">
           <div>
             <Reveal as="p" className="eyebrow">
-              New Collection · F/W 26
+              New Collection · S/S 27
             </Reveal>
             <Reveal as="h2" delay={80} className="section-title">
               Just dropped
             </Reveal>
           </div>
           <Reveal delay={140} className="hidden sm:block shrink-0">
-            <Button href="/collections/fw-26" variant="outline" size="md">
+            <Button href="/collections/ss-27" variant="outline" size="md">
               Shop new in
             </Button>
           </Reveal>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-10 sm:gap-x-7">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-10 sm:gap-x-7">
           {items.map((p, i) => (
             <Reveal key={p.slug} delay={(i % 4) * 90}>
               <ProductCard product={p} priority={i < 2} />
@@ -41,7 +41,7 @@ export default function NewCollection() {
         </div>
 
         <div className="mt-12 sm:hidden flex justify-center">
-          <Button href="/collections/fw-26" variant="outline">
+          <Button href="/collections/ss-27" variant="outline">
             Shop new in
           </Button>
         </div>

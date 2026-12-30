@@ -70,7 +70,85 @@ const CONTOUR_DETAILS = [
   "Matching set — top + leggings",
 ];
 
+const NOVA_DETAILS = [
+  "Halter V-neck with open back",
+  "High-waisted wide-leg trousers",
+  "V-shaped back waist seam",
+  "Matching set: halter bra + trousers",
+];
+
 export const products = [
+  // ---------------- NEW · S/S 27 COLLECTION ----------------
+  {
+    slug: "nova-set-burgundy",
+    name: "Nova Set",
+    family: "nova",
+    color: "Burgundy",
+    swatch: "#5b1f2e",
+    category: "Sets",
+    collection: "S/S 27",
+    isNew: true,
+    price: 550,
+    badge: "New",
+    featured: false,
+    images: [
+      "/products/nova-set-burgundy-1.jpg",
+      "/products/nova-set-burgundy-2.jpg",
+      "/products/nova-set-burgundy-3.jpg",
+      "/products/nova-set-burgundy-4.jpg",
+    ],
+    tagline: "Deep burgundy, clean lines.",
+    description:
+      "The Nova Set in deep burgundy: a V-neck halter bra with an open back and a high-waisted wide-leg trouser with a V-shaped back seam. Snug at the hips, falling straight to the floor.",
+    details: NOVA_DETAILS,
+  },
+  {
+    slug: "nova-set-blueberry",
+    name: "Nova Set",
+    family: "nova",
+    color: "Blueberry",
+    swatch: "#34496c",
+    category: "Sets",
+    collection: "S/S 27",
+    isNew: true,
+    price: 550,
+    badge: "New",
+    featured: false,
+    images: [
+      "/products/nova-set-blueberry-1.jpg",
+      "/products/nova-set-blueberry-2.jpg",
+      "/products/nova-set-blueberry-3.jpg",
+      "/products/nova-set-blueberry-4.jpg",
+    ],
+    tagline: "Blueberry, calm and sharp.",
+    description:
+      "The Nova Set in blueberry blue: a V-neck halter bra with an open back and a high-waisted wide-leg trouser with a V-shaped back seam. Snug at the hips, falling straight to the floor.",
+    details: NOVA_DETAILS,
+  },
+  {
+    slug: "nova-set-white",
+    name: "Nova Set",
+    family: "nova",
+    color: "White",
+    swatch: "#efe9da",
+    category: "Sets",
+    collection: "S/S 27",
+    isNew: true,
+    price: 550,
+    badge: "New",
+    featured: false,
+    images: [
+      "/products/nova-set-white-1.jpg",
+      "/products/nova-set-white-2.jpg",
+      "/products/nova-set-white-3.jpg",
+      "/products/nova-set-white-4.jpg",
+    ],
+    tagline: "Soft white, head to toe.",
+    description:
+      "The Nova Set in soft white: a V-neck halter bra with an open back and a high-waisted wide-leg trouser with a V-shaped back seam. Snug at the hips, falling straight to the floor.",
+    details: NOVA_DETAILS,
+  },
+
   // ---------------- LOVE SET ----------------
   {
     slug: "love-set-red-wine",
@@ -492,14 +570,14 @@ export function getFeaturedProducts(limit = 4) {
 }
 
 // The current drop — powers the homepage "New Collection" feature.
-export function getNewCollection(name = "F/W 26") {
+export function getNewCollection(name = "S/S 27") {
   return products.filter((p) => p.collection === name && !p.comingSoon);
 }
 
-// The S/S 26 collection is defined as everything NOT in the current F/W drop —
-// our core sets and leggings. Powers /collections/ss-26.
-export function getOffSeasonCollection(excludeName = "F/W 26") {
-  return products.filter((p) => p.collection !== excludeName && !p.comingSoon);
+// The S/S 26 collection is our core sets and leggings: everything that does not
+// belong to a named drop. Powers /collections/ss-26.
+export function getOffSeasonCollection() {
+  return products.filter((p) => !p.collection && !p.comingSoon);
 }
 
 // Bestsellers — ranked by a sales proxy (review volume), with any product

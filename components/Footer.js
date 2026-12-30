@@ -7,6 +7,7 @@ import { Instagram, WhatsApp } from "./Icons";
 
 const shopLinks = [
   { label: "Shop all", href: "/shop" },
+  { label: "S/S 27", href: "/collections/ss-27" },
   { label: "F/W 26", href: "/collections/fw-26" },
   { label: "S/S 26", href: "/collections/ss-26" },
 ];

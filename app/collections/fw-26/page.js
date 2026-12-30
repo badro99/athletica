@@ -62,7 +62,7 @@ export default function FW26Page() {
       <Container>
         <header className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
           <Reveal as="p" className="eyebrow">
-            New Collection · F/W 26
+            Collection · F/W 26
           </Reveal>
           <Reveal
             as="h1"
