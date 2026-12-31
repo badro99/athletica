@@ -107,7 +107,7 @@ export const products = [
     name: "Nova Set",
     family: "nova",
     color: "Blueberry",
-    swatch: "#34496c",
+    swatch: "#1f223b",
     category: "Sets",
     collection: "S/S 27",
     isNew: true,
